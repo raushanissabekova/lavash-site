@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЛАВАШ — Дом шаурмы • Астана, ул. Кенесары, 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F3EC;
+      --surface: #FFFFFF;
+      --green: #1E3A2F;
+      --green-dark: #152A22;
+      --accent: #C84B31;
+      --accent-hover: #B03E26;
+      --border: #DED6C8;
+      --text: #1D1B18;
+      --muted: #6E665C;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 243, 236, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.04em;
+    }
+    .brand-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--green); }
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .cart-btn:hover { background: var(--green-dark); }
+    .cart-badge {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 24px 36px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 1.12;
+      color: var(--green);
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 26px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: transparent;
+      color: var(--green);
+      border: 1px solid var(--green);
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--green); color: #FFFFFF; }
+    .hero-image-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(30, 58, 47, 0.08);
+    }
+    .hero-image-wrap img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Marquee */
+    .marquee {
+      background: var(--green);
+      color: #F7F3EC;
+      padding: 12px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: scroll 28s linear infinite;
+    }
+    .marquee-track span { margin: 0 28px; }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Section */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 34px;
+      color: var(--green);
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--green); }
+    .filter-btn.active {
+      background: var(--green);
+      color: #FFFFFF;
+      border-color: var(--green);
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(30, 58, 47, 0.08);
+    }
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .price {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .add-btn {
+      background: var(--green);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .add-btn:hover { background: var(--accent); }
+
+    /* Location Banner */
+    .location-card {
+      background: var(--green);
+      color: #F7F3EC;
+      border-radius: 20px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .location-card h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+    .location-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 15px;
+      opacity: 0.92;
+      margin-bottom: 20px;
+    }
+    .map-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .map-btn {
+      background: #F7F3EC;
+      color: var(--green);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .map-btn.secondary {
+      background: transparent;
+      color: #F7F3EC;
+      border: 1px solid rgba(247, 243, 236, 0.5);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Cart Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 42, 34, 0.45);
+      display: none;
+      z-index: 90;
+    }
+    .backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-head h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      color: var(--green);
+    }
+    .close-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .drawer-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 18px 0 12px;
+    }
+    .mode-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--green);
+      color: #FFFFFF;
+      border-color: var(--green);
+    }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+    .drawer-foot {
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--green);
+    }
+
+    /* Mobile Floating Cart Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 80;
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 28px; }
+      .hero-image-wrap img { height: 280px; }
+      .location-card { grid-template-columns: 1fr; padding: 28px 22px; }
+      .mobile-bar { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">ЛАВАШ</span>
+        <span class="brand-sub">Дом шаурмы • Астана</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#menu">Меню</a>
+        <a href="#location">Кенесары, 4</a>
+      </nav>
+      <button class="cart-btn" id="openCartTop">
+        Корзина <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div>
+      <span class="hero-tag">Астана • ул. Кенесары, 4</span>
+      <h1>Настоящая шаурма в тонком лаваше</h1>
+      <p>Готовим мясо на открытом гриле каждый день. Свежие овощи, домашние соусы и честная подача — без заморозки и лишних добавок.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">Выбрать в меню</a>
+        <a href="#location" class="btn-outline">Как нас найти</a>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=1000&q=85" alt="Шаурма ЛАВАШ на гриле" />
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>• Открыты ежедневно 10:00 – 02:00</span>
+      <span>• ул. Кенесары, 4</span>
+      <span>• Мясо на углях</span>
+      <span>• Самовывоз и доставка</span>
+      <span>• Открыты ежедневно 10:00 – 02:00</span>
+      <span>• ул. Кенесары, 4</span>
+      <span>• Мясо на углях</span>
+      <span>• Самовывоз и доставка</span>
+    </div>
+  </div>
+
+  <!-- Menu -->
+  <section class="section" id="menu">
+    <div class="section-head">
+      <h2 class="section-title">Наше меню</h2>
+      <div class="filters">
+        <button class="filter-btn active" data-cat="all">Все</button>
+        <button class="filter-btn" data-cat="shawarma">Шаурма</button>
+        <button class="filter-btn" data-cat="grill">Гриль</button>
+        <button class="filter-btn" data-cat="snacks">Закуски</button>
+        <button class="filter-btn" data-cat="drinks">Напитки</button>
+      </div>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- Location -->
+  <section class="section" id="location">
+    <div class="location-card">
+      <div>
+        <h2>Ждём вас на Кенесары, 4</h2>
+        <div class="location-info">
+          <span>📍 г. Астана, ул. Кенесары, 4</span>
+          <span>🕒 Ежедневно с 10:00 до 02:00</span>
+          <span>📞 +7 (700) 000-04-04</span>
+        </div>
+        <div class="map-links">
+          <a class="map-btn" href="https://2gis.kz/astana/search/%D0%9A%D0%B5%D0%BD%D0%B5%D1%81%D0%B0%D1%80%D1%8B%204" target="_blank" rel="noopener">Открыть в 2GIS</a>
+          <a class="map-btn secondary" href="https://maps.google.com/?q=Astana+Kenesary+4" target="_blank" rel="noopener">Google Карты</a>
+        </div>
+      </div>
+      <div style="border-radius: 14px; overflow: hidden;">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="Мясо на гриле" style="width: 100%; height: 220px; object-fit: cover; display: block;" />
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © 2026 ЛАВАШ — Дом шаурмы • Астана, ул. Кенесары, 4
+  </footer>
+
+  <!-- Mobile Bar -->
+  <div class="mobile-bar">
+    <button class="btn-primary" style="width: 100%; display: flex; justify-content: space-between;" id="openCartMobile">
+      <span>Корзина</span>
+      <span id="cartTotalMobile">0 ₸</span>
+    </button>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Корзина">
+    <div class="drawer-head">
+      <h3>Ваш заказ</h3>
+      <button class="close-btn" id="closeCart">Закрыть</button>
+    </div>
+    <div class="drawer-body">
+      <div id="cartItems"></div>
+      <div class="mode-switch">
+        <button class="mode-btn active" id="modePickup">Самовывоз (Кенесары, 4)</button>
+        <button class="mode-btn" id="modeDelivery">Доставка по Астане</button>
+      </div>
+      <div id="addressWrap" class="hidden">
+        <input class="input" type="text" id="addressInput" placeholder="Улица, дом, квартира" />
+      </div>
+      <input class="input" type="tel" id="phoneInput" placeholder="+7 (7__) ___-__-__" />
+    </div>
+    <div class="drawer-foot">
+      <div class="total-row">
+        <span>Итого</span>
+        <span id="cartTotal">0 ₸</span>
+      </div>
+      <button class="btn-primary" style="width: 100%;" id="submitOrder">Оформить заказ</button>
+    </div>
+  </aside>
+
+  <script>
+    const menu = [
+      {
+        id: 1,
+        cat: 'shawarma',
+        title: 'Классическая с курицей',
+        desc: 'Сочное куриное бедро с вертела, свежие томаты, хрустящая капуста, маринованные огурцы и чесночный соус.',
+        price: 1690,
+        img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 2,
+        cat: 'shawarma',
+        title: 'Говядина на углях',
+        desc: 'Мраморная говядина гриль, красный лук, свежая зелень, огурец и фирменный томатный соус с дымком.',
+        price: 2190,
+        img: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 3,
+        cat: 'shawarma',
+        title: 'Сырная XL в лаваше',
+        desc: 'Двойной чеддер и моцарелла, курица гриль, картофель пай и сливочно-чесночный соус.',
+        price: 2090,
+        img: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 4,
+        cat: 'grill',
+        title: 'Люля-тарелка на гриле',
+        desc: 'Подача на тарелке с тёплым лавашом, маринованным луком, свежими овощами и соусом.',
+        price: 2790,
+        img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 5,
+        cat: 'snacks',
+        title: 'Картофель фри',
+        desc: 'Золотистый хрустящий картофель с морской солью и паприкой.',
+        price: 890,
+        img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 6,
+        cat: 'drinks',
+        title: 'Айран домашний',
+        desc: 'Освежающий холодный айран со свежей мятой, 0.5 л.',
+        price: 590,
+        img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    let activeCat = 'all';
+    const cart = {};
+    let mode = 'pickup';
+    const fmt = n => n.toLocaleString('ru-RU') + ' ₸';
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const items = activeCat === 'all' ? menu : menu.filter(m => m.cat === activeCat);
+      grid.innerHTML = items.map(item => `
+        <article class="card">
+          <img src="${item.img}" alt="${item.title}" loading="lazy" />
+          <div class="card-body">
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-desc">${item.desc}</p>
+            <div class="card-footer">
+              <span class="price">${fmt(item.price)}</span>
+              <button class="add-btn" onclick="addToCart(${item.id})">В корзину</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCart();
+    }
+
+    function changeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateCart();
+    }
+
+    function updateCart() {
+      const entries = Object.entries(cart);
+      let count = 0;
+      let sum = 0;
+      const el = document.getElementById('cartItems');
+
+      if (!entries.length) {
+        el.innerHTML = '<p style="color: var(--muted); padding: 12px 0;">Корзина пока пуста.</p>';
+      } else {
+        el.innerHTML = entries.map(([id, qty]) => {
+          const item = menu.find(m => m.id === Number(id));
+          count += qty;
+          sum += item.price * qty;
+          return `
+            <div class="cart-item">
+              <div>
+                <div style="font-weight: 600;">${item.title}</div>
+                <div style="font-size: 13px; color: var(--muted);">${fmt(item.price)}</div>
+              </div>
+              <div class="qty-box">
+                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+                <span>${qty}</span>
+                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = fmt(sum);
+      document.getElementById('cartTotalMobile').textContent = fmt(sum);
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        renderMenu();
+      });
+    });
+
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('backdrop');
+    const openDrawer = () => { drawer.classList.add('open'); backdrop.classList.add('open'); };
+    const closeDrawer = () => { drawer.classList.remove('open'); backdrop.classList.remove('open'); };
+    document.getElementById('openCartTop').addEventListener('click', openDrawer);
+    document.getElementById('openCartMobile').addEventListener('click', openDrawer);
+    document.getElementById('closeCart').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    const modePickup = document.getElementById('modePickup');
+    const modeDelivery = document.getElementById('modeDelivery');
+    const addressWrap = document.getElementById('addressWrap');
+    modePickup.addEventListener('click', () => {
+      mode = 'pickup';
+      modePickup.classList.add('active');
+      modeDelivery.classList.remove('active');
+      addressWrap.classList.add('hidden');
+    });
+    modeDelivery.addEventListener('click', () => {
+      mode = 'delivery';
+      modeDelivery.classList.add('active');
+      modePickup.classList.remove('active');
+      addressWrap.classList.remove('hidden');
+    });
+
+    document.getElementById('submitOrder').addEventListener('click', () => {
+      if (!Object.keys(cart).length) {
+        alert('Добавьте блюда в корзину.');
+        return;
+      }
+      const place = mode === 'pickup'
+        ? 'Самовывоз (ул. Кенесары, 4)'
+        : 'Доставка: ' + (document.getElementById('addressInput').value || 'адрес не указан');
+      alert('Заказ принят! ' + place + '. Уже начинаем готовить.');
+      Object.keys(cart).forEach(k => delete cart[k]);
+      updateCart();
+      closeDrawer();
+    });
+
+    renderMenu();
+    updateCart();
+  </script>
+</body>
+</html>
